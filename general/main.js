@@ -186,17 +186,3 @@ contenidoAnuncio.textContent = textAnuncio.repeat(20)
 
 barraAnuncios.appendChild(contenidoAnuncio)
 nav.after(barraAnuncios)
-
-const footer = document.querySelector('.pie-pagina')
-menuItems.forEach(item => {
-  const menuFooter = document.createElement('div')
-  menuFooter.className = 'col md-2 mb-3'
-
-  const linkFooter = document.createElement('a')
-  linkFooter.href = item.url
-  linkFooter.textContent = item.nombre
-  linkFooter.className = 'text-decoration-none text-dark'
-
-  menuFooter.appendChild(linkFooter)
-  footer.appendChild(menuFooter)
-});
