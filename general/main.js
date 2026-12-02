@@ -27,7 +27,7 @@ ulMenu.className = 'navbar-nav'
 const menuItems = [
     {nombre: 'Inicio', url: '/index.html'},
     {
-      nombre: 'Productos', url: '/html/Productos/productos.html',
+      nombre: 'Productos', url: '/productos/productos.html',
       esMegaMenu: true,
       columnas: [
             {
@@ -72,9 +72,9 @@ const menuItems = [
             }
         ]
     },
-    {nombre: 'Quiénes Somos', url: '/html/quienes_somos.html'},
-    {nombre: 'Como Comprar', url: '/html/como_comprar.html'},
-    {nombre: 'Envíos y Devoluciones', url: '/html/envios_devoluciones.html'}
+    {nombre: 'Quiénes Somos', url: '/quienes-somos/quienes_somos.html'},
+    {nombre: 'Como Comprar', url: '/como-comprar/como_comprar.html'},
+    {nombre: 'Envíos y Devoluciones', url: '/envios-devoluciones/envios_devoluciones.html'}
 ]
 
 menuItems.forEach((seccion, index) => {
