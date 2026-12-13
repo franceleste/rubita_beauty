@@ -14,7 +14,13 @@ logo.alt = 'Logo'
 logo.width = 60 
 logo.height = 60
 
-linkLogo.appendChild(logo)
+const nombreLogo = document.createElement('span')
+nombreLogo.className = 'nombre-logo ms-2'
+nombreLogo.textContent = 'Rubita Beauty'
+nombreLogo.style.fontFamily = 'Brush Script MT, cursive'
+
+nombreLogo.appendChild(logo)
+linkLogo.appendChild(nombreLogo)
 contenedor.appendChild(linkLogo)
 
 const menuNav = document.createElement('div')

@@ -5,23 +5,37 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rubita Beauty</title>
-    <link rel="stylesheet" href="./bootstrap-5.3.8-dist/css/bootstrap.min.css">
-    <link rel="stylesheet" href="./general/general.css">
-    <link rel="stylesheet" href="./inicio.css">
-    <link rel="shortcut icon" href="./img/logo.png" type="image/x-icon">
+    <link rel="stylesheet" href="/bootstrap-5.3.8-dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/general/general.css">
+    <link rel="stylesheet" href="/inicio.css">
+    <link rel="shortcut icon" href="/img/logo.png" type="image/x-icon">
     <link rel="stylesheet" href="https://jsdelivr.net">
 </head>
 
 <body>
     <a class="wsp-flotante" href="https://wa.me/5492994384983" target="_blank" rel="noopener"
-        aria-label="Escribinos por WhatsApp"><img src="./img/whatsapp.svg" alt="WhatsApp" width="40">
+        aria-label="Escribinos por WhatsApp"><img src="/img/whatsapp.svg" alt="WhatsApp" width="40">
     </a>
     <header>
         <nav class="navbar navbar-expand-lg"></nav>
     </header>
 
     <main>
-
+        <section class="hero"></section>
+        <!-- COMBOS -->
+        <div class="contenedor-productos">
+            <h2 id="titulo-seccion">Combos</h2>
+            <div class="carrusel-tienda">
+                <section class="combos grilla-tienda" id="contenedor-combos"></section>
+            </div>
+        </div>
+        <!-- DESTACADOS -->
+        <section class="banner-pedidos banner-tienda" id="pedido">
+            <h2>Destacados</h2>
+            <div class="carrusel-tienda">
+                <div class="grilla-tienda" id="contenedor-destacados"></div>
+            </div>
+        </section>
     </main>
     <footer class="pie-pagina">
         <section class="info">
@@ -49,7 +63,7 @@
     </footer>
 
     <script src="/inicio.js"></script>
-    <script src="./general/main.js"></script>
+    <script src="/general/main.js"></script>
     <script src="https://jsdelivr.net"></script>
 </body>
 

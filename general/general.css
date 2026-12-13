@@ -36,9 +36,21 @@ main {
   z-index: 100;
 }
 
-.logo-principal:hover {
-  transition: 50ms;
-  transform: scale(1.1);
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.nombre-logo {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 12px;
+  font-weight: 500;
+}
+.navbar-brand:hover {
+  transform: scale(1.04);
+  transition-duration: 100ms;
 }
 
 .navbar {
