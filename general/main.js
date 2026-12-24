@@ -11,7 +11,7 @@ const logo = document.createElement('img')
 logo.className = 'logo-principal d-flex align-text-top'
 logo.src = '/img/logo.png'
 logo.alt = 'Logo'
-logo.width = 60 
+logo.width = 60
 logo.height = 60
 
 const nombreLogo = document.createElement('span')
@@ -31,60 +31,65 @@ const ulMenu = document.createElement('ul')
 ulMenu.className = 'navbar-nav'
 
 const menuItems = [
-    {nombre: 'Inicio', url: '/index.html'},
-    {
-      nombre: 'Productos', url: '/productos/productos.html',
-      esMegaMenu: true,
-      columnas: [
-            {
-                titulo: 'Labios',
-                items: [
-                    { nombre: 'Delineador de labios', url: '#' },
-                    { nombre: 'Gloss', url: '#' },
-                    { nombre: 'Bálsamo labial', url: '#' },
-                    { nombre: 'Lip oil', url: '#' }
-                ]
-            },
-            {
-                titulo: 'Ojos y Cejas',
-                items: [
-                    { nombre: 'Delineador de ojos', url: '#' },
-                    { nombre: 'Máscara de pestañas', url: '#' },
-                    { nombre: 'Sombras', url: '#' },
-                    { nombre: 'Gel y pomada de cejas', url: '#' },
-                    { nombre: 'Arqueadores', url: '#' }
-                ]
-            },
-            {
-                titulo: 'Rostro y Skincare',
-                items: [
-                    { nombre: 'Base y Corrector', url: '#' },
-                    { nombre: 'Polvos y Fijadores', url: '#' },
-                    { nombre: 'Rubor e Iluminador', url: '#' },
-                    { nombre: 'Bronzer y Contorno', url: '#' },
-                    { nombre: 'Brochas y Esponjas', url: '#' }
-                ]
-            },
-            {
-                titulo: 'Especiales',
-                items: [
-                    { nombre: 'Lips Combos', url: '#'},
-                    { nombre: 'Dupes de Maquillaje', url: '#'},
-                    { nombre: 'Box de Maquillaje', url: '#'},
-                    { nombre: 'Ramos de Maquillaje', url: '#'},
-                    { nombre: 'Gift Cards', url: '#'},
-                    { nombre: 'Productos para el Pelo', url: '#'}
-                ]
-            }
+  { nombre: 'Inicio', url: '/index.html' },
+  {
+    nombre: 'Productos',
+    url: '/productos/productos.html',
+    esMegaMenu: true,
+    columnas: [
+      {
+        titulo: 'Labios',
+        items: [
+          { nombre: 'Delineador de labios', url: '#' },
+          { nombre: 'Gloss', url: '#' },
+          { nombre: 'Bálsamo labial', url: '#' },
+          { nombre: 'Lip oil', url: '#' }
         ]
-    },
-    {nombre: 'Quiénes Somos', url: '/quienes-somos/quienes_somos.html'},
-    {nombre: 'Como Comprar', url: '/como-comprar/como_comprar.html'},
-    {nombre: 'Envíos y Devoluciones', url: '/envios-devoluciones/envios_devoluciones.html'}
+      },
+      {
+        titulo: 'Ojos y Cejas',
+        items: [
+          { nombre: 'Delineador de ojos', url: '#' },
+          { nombre: 'Máscara de pestañas', url: '#' },
+          { nombre: 'Sombras', url: '#' },
+          { nombre: 'Gel y pomada de cejas', url: '#' },
+          { nombre: 'Arqueadores', url: '#' }
+        ]
+      },
+      {
+        titulo: 'Rostro y Skincare',
+        items: [
+          { nombre: 'Base y Corrector', url: '#' },
+          { nombre: 'Polvos y Fijadores', url: '#' },
+          { nombre: 'Rubor e Iluminador', url: '#' },
+          { nombre: 'Bronzer y Contorno', url: '#' },
+          { nombre: 'Brochas y Esponjas', url: '#' }
+        ]
+      },
+      {
+        titulo: 'Especiales',
+        items: [
+          { nombre: 'Lips Combos', url: '#' },
+          { nombre: 'Dupes de Maquillaje', url: '#' },
+          { nombre: 'Box de Maquillaje', url: '#' },
+          { nombre: 'Ramos de Maquillaje', url: '#' },
+          { nombre: 'Gift Cards', url: '#' },
+          { nombre: 'Productos para el Pelo', url: '#' }
+        ]
+      }
+    ]
+  },
+  { nombre: 'Quiénes Somos', url: '/quienes-somos/quienes_somos.html' },
+  { nombre: 'Como Comprar', url: '/como-comprar/como_comprar.html' },
+  { nombre: 'Envíos y Devoluciones', url: '/envios-devoluciones/envios_devoluciones.html' }
 ]
 
-menuItems.forEach((seccion, index) => {
+const rutaActual =
+  window.location.pathname === '/' ? '/index.html' : window.location.pathname
+
+menuItems.forEach((seccion) => {
   const liMenu = document.createElement('li')
+  const esActiva = rutaActual.endsWith(seccion.url)
 
   if (seccion.esMegaMenu) {
     liMenu.className = 'nav-item mega-dropdown'
@@ -92,6 +97,12 @@ menuItems.forEach((seccion, index) => {
     linkMenu.className = 'nav-link dropdown-toggle'
     linkMenu.href = seccion.url
     linkMenu.textContent = seccion.nombre
+
+    if (esActiva) {
+      linkMenu.classList.add('active')
+      linkMenu.setAttribute('aria-current', 'page')
+    }
+
     const megaMenuContainer = document.createElement('div')
     megaMenuContainer.className = 'mega-menu-content p-4'
     const rowDropdown = document.createElement('div')
@@ -118,37 +129,36 @@ menuItems.forEach((seccion, index) => {
         const linkItem = document.createElement('a')
         linkItem.href = item.url
         linkItem.textContent = item.nombre
-        linkItem.className = 'mega-menu-link'
-        linkItem.className = 'dropdown-item mega-menu-link text-white-50' 
-        
+        linkItem.className = 'dropdown-item mega-menu-link text-white-50'
+
         liItem.appendChild(linkItem)
         ulCol.appendChild(liItem)
-      });
+      })
 
       colDiv.appendChild(ulCol)
       rowDropdown.appendChild(colDiv)
-    });
+    })
 
     megaMenuContainer.appendChild(rowDropdown)
     liMenu.appendChild(linkMenu)
     liMenu.appendChild(megaMenuContainer)
   } else {
-      liMenu.className = 'nav-item'
+    liMenu.className = 'nav-item'
 
     const linkMenu = document.createElement('a')
     linkMenu.className = 'nav-link'
     linkMenu.href = seccion.url
     linkMenu.textContent = seccion.nombre
 
-    if (index === 0) {
+    if (esActiva) {
       linkMenu.classList.add('active')
       linkMenu.setAttribute('aria-current', 'page')
     }
 
     liMenu.appendChild(linkMenu)
-   
   }
-    ulMenu.appendChild(liMenu)
+
+  ulMenu.appendChild(liMenu)
 })
 
 menuNav.appendChild(ulMenu)

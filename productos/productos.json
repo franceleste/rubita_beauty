@@ -345,7 +345,7 @@
     "id": 39,
     "nombre": "Paleta RUBY ROSE",
     "grupo": "Paleta RUBY ROSE",
-    "categoria": "Sombras de ojos",
+    "categoria": "Combos",
     "marca": "Ruby Rose",
     "precio": 18800,
     "img": "/img/prod/paleta-rubyrose.png"
@@ -363,9 +363,18 @@
     "id": 41,
     "nombre": "Paleta Stitch GRANDE",
     "grupo": "Paleta Stitch GRANDE",
-    "categoria": "Combos",
+    "categoria": "Sombras de ojos",
     "marca": "",
     "precio": 26000,
     "img": ""
+  },
+  {
+    "id": 42,
+    "nombre": "Combo Victoria's Secret",
+    "grupo": "Combo Victoria's Secret",
+    "categoria": "Combos",
+    "marca": "Victoria's Secret",
+    "precio": 75000,
+    "img": "/img/prod/combo-victoria-secret.png"
   }
 ]
