@@ -1,34 +1,34 @@
-const nav = document.querySelector('.navbar')
+const nav = document.querySelector(".navbar");
 
-const contenedor = document.createElement('div')
-contenedor.className = 'container-fluid d-flex align-items-center'
+const contenedor = document.createElement("div");
+contenedor.className = "container-fluid d-flex align-items-center";
 
-const linkLogo = document.createElement('a')
-linkLogo.className = 'navbar-brand'
-linkLogo.href = '/index.html'
+const linkLogo = document.createElement("a");
+linkLogo.className = "navbar-brand";
+linkLogo.href = "/index.html";
 
-const logo = document.createElement('img')
-logo.className = 'logo-principal d-flex align-text-top'
-logo.src = '/img/logo.png'
-logo.alt = 'Logo'
-logo.width = 60
-logo.height = 60
+const logo = document.createElement("img");
+logo.className = "logo-principal d-flex align-text-top";
+logo.src = "/img/logo.png";
+logo.alt = "Logo";
+logo.width = 60;
+logo.height = 60;
 
-const nombreLogo = document.createElement('span')
-nombreLogo.className = 'nombre-logo ms-2'
-nombreLogo.textContent = 'Rubita Beauty'
-nombreLogo.style.fontFamily = 'Brush Script MT, cursive'
+const nombreLogo = document.createElement("span");
+nombreLogo.className = "nombre-logo ms-2";
+nombreLogo.textContent = "Rubita Beauty";
+nombreLogo.style.fontFamily = "Brush Script MT, cursive";
 
-nombreLogo.appendChild(logo)
-linkLogo.appendChild(nombreLogo)
-contenedor.appendChild(linkLogo)
+nombreLogo.appendChild(logo);
+linkLogo.appendChild(nombreLogo);
+contenedor.appendChild(linkLogo);
 
-const menuNav = document.createElement('div')
-menuNav.className = 'collapse navbar-collapse justify-content-center mx-auto'
-menuNav.id = 'navbarNav'
+const menuNav = document.createElement("div");
+menuNav.className = "collapse navbar-collapse justify-content-center mx-auto";
+menuNav.id = "navbarNav";
 
-const ulMenu = document.createElement('ul')
-ulMenu.className = 'navbar-nav'
+const ulMenu = document.createElement("ul");
+ulMenu.className = "navbar-nav";
 
 const menuItems = [
   { nombre: 'Inicio', url: '/index.html' },
@@ -38,43 +38,34 @@ const menuItems = [
     esMegaMenu: true,
     columnas: [
       {
-        titulo: 'Labios',
         items: [
-          { nombre: 'Delineador de labios', url: '#' },
-          { nombre: 'Gloss', url: '#' },
-          { nombre: 'Bálsamo labial', url: '#' },
-          { nombre: 'Lip oil', url: '#' }
+          { nombre: 'LABIOS', url: '/productos/productos.html?categoria=Labios' },
+          { nombre: 'ROSTRO', url: '/productos/productos.html?categoria=Rostro' },
+          { nombre: 'OJOS', url: '/productos/productos.html?categoria=Ojos' },
+          { nombre: 'SKINCARE', url: '/productos/productos.html?categoria=Skincare' }
         ]
       },
       {
-        titulo: 'Ojos y Cejas',
         items: [
-          { nombre: 'Delineador de ojos', url: '#' },
-          { nombre: 'Máscara de pestañas', url: '#' },
-          { nombre: 'Sombras', url: '#' },
-          { nombre: 'Gel y pomada de cejas', url: '#' },
-          { nombre: 'Arqueadores', url: '#' }
+          { nombre: 'CEJAS', url: '/productos/productos.html?categoria=Cejas' },
+          { nombre: 'ACCESORIOS', url: '/productos/productos.html?categoria=Accesorios' },
+          { nombre: 'TODOS', url: '/productos/productos.html' },
+          { nombre: 'BROCHAS', url: '/productos/productos.html?categoria=Brochas' }
         ]
       },
       {
-        titulo: 'Rostro y Skincare',
         items: [
-          { nombre: 'Base y Corrector', url: '#' },
-          { nombre: 'Polvos y Fijadores', url: '#' },
-          { nombre: 'Rubor e Iluminador', url: '#' },
-          { nombre: 'Bronzer y Contorno', url: '#' },
-          { nombre: 'Brochas y Esponjas', url: '#' }
+          { nombre: 'NAILS', url: '/productos/productos.html?categoria=Nails' },
+          { nombre: 'CREMAS', url: '/productos/productos.html?categoria=Cremas' },
+          { nombre: "VICTORIA'S SECRET", url: "/productos/productos.html?categoria=Victoria's%20Secret" },
+          { nombre: 'ESPONJAS', url: '/productos/productos.html?categoria=Esponjas' }
         ]
       },
       {
-        titulo: 'Especiales',
         items: [
-          { nombre: 'Lips Combos', url: '#' },
-          { nombre: 'Dupes de Maquillaje', url: '#' },
-          { nombre: 'Box de Maquillaje', url: '#' },
-          { nombre: 'Ramos de Maquillaje', url: '#' },
-          { nombre: 'Gift Cards', url: '#' },
-          { nombre: 'Productos para el Pelo', url: '#' }
+          { nombre: 'PESTAÑAS', url: '/productos/productos.html?categoria=Pesta%C3%B1as' },
+          { nombre: 'BUBBALUU', url: '/productos/productos.html?categoria=Bubbaluu' },
+          { nombre: 'PROMOS', url: '/productos/productos.html?categoria=Promos' }
         ]
       }
     ]
@@ -85,120 +76,167 @@ const menuItems = [
 ]
 
 const rutaActual =
-  window.location.pathname === '/' ? '/index.html' : window.location.pathname
+  window.location.pathname === "/" ? "/index.html" : window.location.pathname;
 
 menuItems.forEach((seccion) => {
-  const liMenu = document.createElement('li')
-  const esActiva = rutaActual.endsWith(seccion.url)
+  const liMenu = document.createElement("li");
+  const esActiva = rutaActual.endsWith(seccion.url);
 
   if (seccion.esMegaMenu) {
-    liMenu.className = 'nav-item mega-dropdown'
-    const linkMenu = document.createElement('a')
-    linkMenu.className = 'nav-link dropdown-toggle'
-    linkMenu.href = seccion.url
-    linkMenu.textContent = seccion.nombre
+    liMenu.className = "nav-item mega-dropdown";
+    const linkMenu = document.createElement("a");
+    linkMenu.className = "nav-link dropdown-toggle";
+    linkMenu.href = seccion.url;
+    linkMenu.textContent = seccion.nombre;
 
     if (esActiva) {
-      linkMenu.classList.add('active')
-      linkMenu.setAttribute('aria-current', 'page')
+      linkMenu.classList.add("active");
+      linkMenu.setAttribute("aria-current", "page");
     }
 
-    const megaMenuContainer = document.createElement('div')
-    megaMenuContainer.className = 'mega-menu-content p-4'
-    const rowDropdown = document.createElement('div')
-    rowDropdown.className = 'row text-center'
+    const megaMenuContainer = document.createElement("div");
+    megaMenuContainer.className = "mega-menu-content p-4";
+    const rowDropdown = document.createElement("div");
+    rowDropdown.className = "row text-center";
 
-    seccion.columnas.forEach(col => {
-      const colDiv = document.createElement('div')
-      colDiv.className = 'col-md-3 mb-3'
+    seccion.columnas.forEach((col) => {
+      const colDiv = document.createElement("div");
+      colDiv.className = "col-md-3 mb-3";
 
       if (col.titulo) {
-        const tituloCol = document.createElement('h6')
-        tituloCol.className = 'mega-menu-title font-weight-bold text-white'
-        tituloCol.textContent = col.titulo
-        colDiv.appendChild(tituloCol)
+        const tituloCol = document.createElement("h6");
+        tituloCol.className = "mega-menu-title font-weight-bold text-white";
+        tituloCol.textContent = col.titulo;
+        colDiv.appendChild(tituloCol);
       }
 
-      const ulCol = document.createElement('ul')
-      ulCol.className = 'list-unstyled'
+      const ulCol = document.createElement("ul");
+      ulCol.className = "list-unstyled";
 
-      col.items.forEach(item => {
-        const liItem = document.createElement('li')
-        liItem.className = 'mb-1'
+      col.items.forEach((item) => {
+        const liItem = document.createElement("li");
+        liItem.className = "mb-1";
 
-        const linkItem = document.createElement('a')
-        linkItem.href = item.url
-        linkItem.textContent = item.nombre
-        linkItem.className = 'dropdown-item mega-menu-link text-white-50'
+        const linkItem = document.createElement("a");
+        linkItem.href = item.url;
+        linkItem.textContent = item.nombre;
+        linkItem.className = "dropdown-item mega-menu-link text-white-50";
 
-        liItem.appendChild(linkItem)
-        ulCol.appendChild(liItem)
-      })
+        liItem.appendChild(linkItem);
+        ulCol.appendChild(liItem);
+      });
 
-      colDiv.appendChild(ulCol)
-      rowDropdown.appendChild(colDiv)
-    })
+      colDiv.appendChild(ulCol);
+      rowDropdown.appendChild(colDiv);
+    });
 
-    megaMenuContainer.appendChild(rowDropdown)
-    liMenu.appendChild(linkMenu)
-    liMenu.appendChild(megaMenuContainer)
+    megaMenuContainer.appendChild(rowDropdown);
+    liMenu.appendChild(linkMenu);
+    liMenu.appendChild(megaMenuContainer);
   } else {
-    liMenu.className = 'nav-item'
+    liMenu.className = "nav-item";
 
-    const linkMenu = document.createElement('a')
-    linkMenu.className = 'nav-link'
-    linkMenu.href = seccion.url
-    linkMenu.textContent = seccion.nombre
+    const linkMenu = document.createElement("a");
+    linkMenu.className = "nav-link";
+    linkMenu.href = seccion.url;
+    linkMenu.textContent = seccion.nombre;
 
     if (esActiva) {
-      linkMenu.classList.add('active')
-      linkMenu.setAttribute('aria-current', 'page')
+      linkMenu.classList.add("active");
+      linkMenu.setAttribute("aria-current", "page");
     }
 
-    liMenu.appendChild(linkMenu)
+    liMenu.appendChild(linkMenu);
   }
 
-  ulMenu.appendChild(liMenu)
-})
+  ulMenu.appendChild(liMenu);
+});
 
-menuNav.appendChild(ulMenu)
-contenedor.appendChild(menuNav)
+menuNav.appendChild(ulMenu);
+contenedor.appendChild(menuNav);
 
-const iconos = document.createElement('div')
-iconos.className = 'd-flex align-items-center gap-3'
+const iconos = document.createElement("div");
+iconos.className = "navbar-iconos d-flex align-items-center gap-3";
 
-const btnBuscar = document.createElement('a')
-btnBuscar.href = '#'
-const imgBuscar = document.createElement('img')
-imgBuscar.src = '/img/search.svg'
-imgBuscar.alt = 'Buscar'
-imgBuscar.width = 24
-imgBuscar.height = 24
-btnBuscar.appendChild(imgBuscar)
+// Buscador desplegable
+const formBuscar = document.createElement("form");
+formBuscar.className = "buscador-nav";
 
-const btnCarrito = document.createElement('a')
-btnCarrito.href = '#'
-const imgCarrito = document.createElement('img')
-imgCarrito.src = '/img/cart.svg'
-imgCarrito.alt = 'Carrito'
-imgCarrito.width = 24
-imgCarrito.height = 24
-btnCarrito.appendChild(imgCarrito)
+const inputBuscar = document.createElement("input");
+inputBuscar.type = "search";
+inputBuscar.className = "input-buscador-nav";
+inputBuscar.placeholder = "Buscar producto...";
+inputBuscar.setAttribute("aria-label", "Buscar producto");
 
-iconos.appendChild(btnBuscar)
-iconos.appendChild(btnCarrito)
-contenedor.appendChild(iconos)
+const btnBuscar = document.createElement("button");
+btnBuscar.type = "button";
+btnBuscar.className = "btn-icono-nav";
+btnBuscar.setAttribute("aria-label", "Abrir buscador");
 
-nav.appendChild(contenedor)
+const imgBuscar = document.createElement("img");
+imgBuscar.src = "/img/search.svg";
+imgBuscar.alt = "Buscar";
+imgBuscar.width = 24;
+imgBuscar.height = 24;
+btnBuscar.appendChild(imgBuscar);
 
-const barraAnuncios = document.createElement('div')
-barraAnuncios.className = 'barra-anuncio'
+const ejecutarBusqueda = () => {
+  const termino = inputBuscar.value.trim();
+  if (!termino) return;
+  window.location.href = `/productos/productos.html?buscar=${encodeURIComponent(termino)}`;
+};
 
-const contenidoAnuncio = document.createElement('div')
-contenidoAnuncio.className = 'contenido-anuncio'
+btnBuscar.addEventListener("click", () => {
+  const abierto = formBuscar.classList.contains("abierto");
+  if (!abierto) {
+    formBuscar.classList.add("abierto");
+    inputBuscar.focus();
+  } else if (inputBuscar.value.trim()) {
+    ejecutarBusqueda();
+  } else {
+    formBuscar.classList.remove("abierto");
+  }
+});
 
-const textAnuncio = 'Envíos a TODO EL PAÍS! 📦✈️ '
-contenidoAnuncio.textContent = textAnuncio.repeat(20)
+formBuscar.addEventListener("submit", (e) => {
+  e.preventDefault();
+  ejecutarBusqueda();
+});
 
-barraAnuncios.appendChild(contenidoAnuncio)
-nav.after(barraAnuncios)
+// Cierra el buscador
+document.addEventListener("click", (e) => {
+  if (!formBuscar.contains(e.target)) formBuscar.classList.remove("abierto");
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") formBuscar.classList.remove("abierto");
+});
+
+formBuscar.append(inputBuscar, btnBuscar);
+
+// Carrito
+const btnCarrito = document.createElement("a");
+btnCarrito.href = "#";
+btnCarrito.className = "btn-icono-nav";
+const imgCarrito = document.createElement("img");
+imgCarrito.src = "/img/cart.svg";
+imgCarrito.alt = "Carrito";
+imgCarrito.width = 24;
+imgCarrito.height = 24;
+btnCarrito.appendChild(imgCarrito);
+
+iconos.append(formBuscar, btnCarrito);
+contenedor.appendChild(iconos);
+
+nav.appendChild(contenedor);
+
+const barraAnuncios = document.createElement("div");
+barraAnuncios.className = "barra-anuncio";
+
+const contenidoAnuncio = document.createElement("div");
+contenidoAnuncio.className = "contenido-anuncio";
+
+const textAnuncio = "Envíos a TODO EL PAÍS! 📦✈️ ";
+contenidoAnuncio.textContent = textAnuncio.repeat(20);
+
+barraAnuncios.appendChild(contenidoAnuncio);
+nav.after(barraAnuncios);

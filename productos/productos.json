@@ -2,17 +2,17 @@
   {
     "id": 1,
     "nombre": "Máscara pestañas THE NIGHT PROOF",
-    "grupo": "Máscara pestañas THE NIGHT PROOF",
-    "categoria": "Máscara de pestañas",
-    "marca": "the night proof",
+    "categoria": "Pestañas",
+    "tipo": "Máscara de pestañas",
+    "marca": "The Night Proof",
     "precio": 7200,
     "img": ""
   },
   {
     "id": 2,
     "nombre": "Máscara pestañas SKY HIGH MISS LARA",
-    "grupo": "Máscara pestañas SKY HIGH MISS LARA",
-    "categoria": "Máscara de pestañas",
+    "categoria": "Pestañas",
+    "tipo": "Máscara de pestañas",
     "marca": "Miss Lara",
     "precio": 6000,
     "img": "/img/prod/mascara-pestanas-miss-lara.png"
@@ -20,8 +20,8 @@
   {
     "id": 3,
     "nombre": "Máscara pestañas SKY HIGH VIOLETTA",
-    "grupo": "Máscara pestañas SKY HIGH VIOLETTA",
-    "categoria": "Máscara de pestañas",
+    "categoria": "Pestañas",
+    "tipo": "Máscara de pestañas",
     "marca": "Violetta",
     "precio": 6000,
     "img": ""
@@ -29,8 +29,8 @@
   {
     "id": 4,
     "nombre": "Máscara pestañas MISS BETTY",
-    "grupo": "Máscara pestañas MISS BETTY",
-    "categoria": "Máscara de pestañas",
+    "categoria": "Pestañas",
+    "tipo": "Máscara de pestañas",
     "marca": "Miss Betty",
     "precio": 6000,
     "img": "/img/prod/mascara-pestanas-miss-betty.png"
@@ -38,8 +38,8 @@
   {
     "id": 5,
     "nombre": "Máscara transparente TEJAR",
-    "grupo": "Máscara transparente TEJAR",
-    "categoria": "Máscara de pestañas",
+    "categoria": "Pestañas",
+    "tipo": "Máscara de pestañas",
     "marca": "Tejar",
     "precio": 7200,
     "img": "/img/prod/mascara-transparente-tejar.png"
@@ -47,8 +47,8 @@
   {
     "id": 6,
     "nombre": "Rubor GLOW TOUCH",
-    "grupo": "Rubor GLOW TOUCH",
-    "categoria": "Rubores",
+    "categoria": "Rostro",
+    "tipo": "Rubores",
     "marca": "",
     "precio": 5000,
     "img": ""
@@ -56,8 +56,8 @@
   {
     "id": 7,
     "nombre": "Rubor CAJITA",
-    "grupo": "Rubor CAJITA",
-    "categoria": "Rubores",
+    "categoria": "Rostro",
+    "tipo": "Rubores",
     "marca": "",
     "precio": 7000,
     "img": ""
@@ -65,8 +65,8 @@
   {
     "id": 8,
     "nombre": "Contorno STICK",
-    "grupo": "Contorno STICK",
-    "categoria": "Contornos",
+    "categoria": "Rostro",
+    "tipo": "Contornos",
     "marca": "",
     "precio": 6000,
     "img": ""
@@ -74,8 +74,8 @@
   {
     "id": 9,
     "nombre": "Contorno LIQUID",
-    "grupo": "Contorno LIQUID",
-    "categoria": "Contornos",
+    "categoria": "Rostro",
+    "tipo": "Contornos",
     "marca": "",
     "precio": 7800,
     "img": ""
@@ -83,8 +83,8 @@
   {
     "id": 10,
     "nombre": "Contorno PALETA KISS",
-    "grupo": "Contorno PALETA KISS",
-    "categoria": "Contornos",
+    "categoria": "Rostro",
+    "tipo": "Contornos",
     "marca": "Kiss",
     "precio": 9000,
     "img": ""
@@ -92,8 +92,8 @@
   {
     "id": 11,
     "nombre": "Contorno EN BARRA",
-    "grupo": "Contorno EN BARRA",
-    "categoria": "Contornos",
+    "categoria": "Rostro",
+    "tipo": "Contornos",
     "marca": "",
     "precio": 6200,
     "img": ""
@@ -101,8 +101,8 @@
   {
     "id": 12,
     "nombre": "Contorno/Iluminador en STICK DOBLE",
-    "grupo": "Contorno/Iluminador en STICK DOBLE",
-    "categoria": "Contornos",
+    "categoria": "Rostro",
+    "tipo": "Contornos",
     "marca": "",
     "precio": 10000,
     "img": "/img/prod/contorno-iluminador-stickdoble-pink21.png"
@@ -110,8 +110,8 @@
   {
     "id": 13,
     "nombre": "Iluminador en STICK",
-    "grupo": "Iluminador en STICK",
-    "categoria": "Iluminadores",
+    "categoria": "Rostro",
+    "tipo": "Iluminadores",
     "marca": "",
     "precio": 4000,
     "img": ""
@@ -119,8 +119,8 @@
   {
     "id": 14,
     "nombre": "Iluminador GLOW LAST",
-    "grupo": "Iluminador GLOW LAST",
-    "categoria": "Iluminadores",
+    "categoria": "Rostro",
+    "tipo": "Iluminadores",
     "marca": "",
     "precio": 6200,
     "img": ""
@@ -128,8 +128,8 @@
   {
     "id": 15,
     "nombre": "Iluminador EN CREMA",
-    "grupo": "Iluminador EN CREMA",
-    "categoria": "Iluminadores",
+    "categoria": "Rostro",
+    "tipo": "Iluminadores",
     "marca": "",
     "precio": 8000,
     "img": ""
@@ -137,8 +137,8 @@
   {
     "id": 16,
     "nombre": "Corrector NMORN PINK 21",
-    "grupo": "Corrector NMORN PINK 21",
-    "categoria": "Correctores",
+    "categoria": "Rostro",
+    "tipo": "Correctores",
     "marca": "Pink 21",
     "precio": 9500,
     "img": ""
@@ -146,8 +146,8 @@
   {
     "id": 17,
     "nombre": "Corrector MEIKE GLAMOUR",
-    "grupo": "Corrector MEIKE GLAMOUR",
-    "categoria": "Correctores",
+    "categoria": "Rostro",
+    "tipo": "Correctores",
     "marca": "Meike Glamour",
     "precio": 8000,
     "img": "/img/prod/corrector-ojeras-meike-glamour.png"
@@ -155,8 +155,8 @@
   {
     "id": 18,
     "nombre": "Base CUSHION",
-    "grupo": "Base CUSHION",
-    "categoria": "Bases",
+    "categoria": "Rostro",
+    "tipo": "Bases",
     "marca": "City Girl",
     "precio": 16000,
     "img": "/img/prod/base-cushion-city-girl.png"
@@ -164,8 +164,8 @@
   {
     "id": 19,
     "nombre": "Base EN BARRA",
-    "grupo": "Base EN BARRA",
-    "categoria": "Bases",
+    "categoria": "Rostro",
+    "tipo": "Bases",
     "marca": "MLSmile",
     "precio": 9200,
     "img": "/img/prod/base-en-barra-mlsmile.png"
@@ -173,8 +173,8 @@
   {
     "id": 20,
     "nombre": "Base RUDE COSMETICS",
-    "grupo": "Base RUDE COSMETICS",
-    "categoria": "Bases",
+    "categoria": "Rostro",
+    "tipo": "Bases",
     "marca": "Rude Cosmetics",
     "precio": 25000,
     "img": ""
@@ -182,8 +182,8 @@
   {
     "id": 21,
     "nombre": "Polvo COMPACTO POWDER MELY",
-    "grupo": "Polvo COMPACTO POWDER MELY",
-    "categoria": "Polvos selladores",
+    "categoria": "Rostro",
+    "tipo": "Polvos selladores",
     "marca": "Mely",
     "precio": 10200,
     "img": ""
@@ -191,8 +191,8 @@
   {
     "id": 22,
     "nombre": "Polvo DOBLE MELY",
-    "grupo": "Polvo DOBLE MELY",
-    "categoria": "Polvos selladores",
+    "categoria": "Rostro",
+    "tipo": "Polvos selladores",
     "marca": "Mely",
     "precio": 22000,
     "img": ""
@@ -200,8 +200,8 @@
   {
     "id": 23,
     "nombre": "Primer 4 ANGELES",
-    "grupo": "Primer 4 ANGELES",
-    "categoria": "Primers",
+    "categoria": "Rostro",
+    "tipo": "Primers",
     "marca": "4 Angeles",
     "precio": 8000,
     "img": "/img/prod/primer-4-angeles.png"
@@ -209,8 +209,8 @@
   {
     "id": 24,
     "nombre": "Delineador en lápiz CEJAS",
-    "grupo": "Delineador en lápiz CEJAS",
     "categoria": "Cejas",
+    "tipo": "Cejas",
     "marca": "",
     "precio": 5000,
     "img": ""
@@ -218,8 +218,8 @@
   {
     "id": 25,
     "nombre": "Gel de cejas DOBLE MELY",
-    "grupo": "Gel de cejas DOBLE MELY",
     "categoria": "Cejas",
+    "tipo": "Cejas",
     "marca": "Mely",
     "precio": 11000,
     "img": ""
@@ -227,8 +227,8 @@
   {
     "id": 26,
     "nombre": "Delineador retráctil MISS DEMI",
-    "grupo": "Delineador retráctil MISS DEMI",
     "categoria": "Labios",
+    "tipo": "Delineadores de labios",
     "marca": "Miss Demi",
     "precio": 3200,
     "img": "/img/prod/delineador-retractil-miss-demi.png"
@@ -236,8 +236,8 @@
   {
     "id": 27,
     "nombre": "Delineador en LÁPIZ KARITE",
-    "grupo": "Delineador en LÁPIZ KARITE",
     "categoria": "Labios",
+    "tipo": "Delineadores de labios",
     "marca": "Karite",
     "precio": 3800,
     "img": "/img/prod/delineador-lapiz-karite.png"
@@ -245,8 +245,8 @@
   {
     "id": 28,
     "nombre": "Super gloss PINK 21",
-    "grupo": "Super gloss PINK 21",
     "categoria": "Labios",
+    "tipo": "Gloss",
     "marca": "Pink 21",
     "precio": 7000,
     "img": ""
@@ -254,8 +254,8 @@
   {
     "id": 29,
     "nombre": "Lifter gloss",
-    "grupo": "Lifter gloss",
     "categoria": "Labios",
+    "tipo": "Gloss",
     "marca": "Tei",
     "precio": 7000,
     "img": "/img/prod/lifter-gloss-tei.png"
@@ -263,8 +263,8 @@
   {
     "id": 30,
     "nombre": "Lip Balm",
-    "grupo": "Lip Balm",
     "categoria": "Labios",
+    "tipo": "Bálsamos",
     "marca": "",
     "precio": 6500,
     "img": ""
@@ -272,8 +272,8 @@
   {
     "id": 31,
     "nombre": "Vaselina",
-    "grupo": "Vaselina",
     "categoria": "Labios",
+    "tipo": "Bálsamos",
     "marca": "",
     "precio": 3500,
     "img": ""
@@ -281,8 +281,8 @@
   {
     "id": 32,
     "nombre": "Labial MINI TANGO",
-    "grupo": "Labial MINI TANGO",
     "categoria": "Labios",
+    "tipo": "Labiales",
     "marca": "Tango",
     "precio": 7000,
     "img": ""
@@ -290,8 +290,8 @@
   {
     "id": 33,
     "nombre": "Glosses MLS",
-    "grupo": "Glosses MLS",
     "categoria": "Labios",
+    "tipo": "Gloss",
     "marca": "MLSmile",
     "precio": 8000,
     "img": "/img/prod/gloss-mlsmile.png"
@@ -299,8 +299,8 @@
   {
     "id": 34,
     "nombre": "Tintas MELY",
-    "grupo": "Tintas MELY",
     "categoria": "Labios",
+    "tipo": "Tintas",
     "marca": "Mely",
     "precio": 8000,
     "img": "/img/prod/tinta-mely.png"
@@ -308,8 +308,8 @@
   {
     "id": 35,
     "nombre": "Gloss marrón llavero PINK 21",
-    "grupo": "Gloss marrón llavero PINK 21",
     "categoria": "Labios",
+    "tipo": "Gloss",
     "marca": "Pink 21",
     "precio": 8200,
     "img": ""
@@ -317,8 +317,8 @@
   {
     "id": 36,
     "nombre": "Delineador líquido MELY",
-    "grupo": "Delineador líquido MELY",
-    "categoria": "Delineadores de ojos",
+    "categoria": "Ojos",
+    "tipo": "Delineadores de ojos",
     "marca": "Mely",
     "precio": 6500,
     "img": ""
@@ -326,8 +326,8 @@
   {
     "id": 37,
     "nombre": "Delineador PENCIL TEI",
-    "grupo": "Delineador PENCIL TEI",
-    "categoria": "Delineadores de ojos",
+    "categoria": "Ojos",
+    "tipo": "Delineadores de ojos",
     "marca": "Tei",
     "precio": 7000,
     "img": "/img/prod/delineador-pincel-tei.png"
@@ -335,8 +335,8 @@
   {
     "id": 38,
     "nombre": "Sombras individuales PINK 21",
-    "grupo": "Sombras individuales PINK 21",
-    "categoria": "Sombras de ojos",
+    "categoria": "Ojos",
+    "tipo": "Sombras de ojos",
     "marca": "Pink 21",
     "precio": 5000,
     "img": "/img/prod/sombras-individuales-pink21.png"
@@ -344,8 +344,8 @@
   {
     "id": 39,
     "nombre": "Paleta RUBY ROSE",
-    "grupo": "Paleta RUBY ROSE",
     "categoria": "Combos",
+    "tipo": "Combos",
     "marca": "Ruby Rose",
     "precio": 18800,
     "img": "/img/prod/paleta-rubyrose.png"
@@ -353,8 +353,8 @@
   {
     "id": 40,
     "nombre": "Paleta grande LOVE CRAZY GRANDE",
-    "grupo": "Paleta grande LOVE CRAZY GRANDE",
-    "categoria": "Sombras de ojos",
+    "categoria": "Ojos",
+    "tipo": "Sombras de ojos",
     "marca": "",
     "precio": 58800,
     "img": ""
@@ -362,8 +362,8 @@
   {
     "id": 41,
     "nombre": "Paleta Stitch GRANDE",
-    "grupo": "Paleta Stitch GRANDE",
-    "categoria": "Sombras de ojos",
+    "categoria": "Ojos",
+    "tipo": "Sombras de ojos",
     "marca": "",
     "precio": 26000,
     "img": ""
@@ -371,8 +371,8 @@
   {
     "id": 42,
     "nombre": "Combo Victoria's Secret",
-    "grupo": "Combo Victoria's Secret",
     "categoria": "Combos",
+    "tipo": "Combos",
     "marca": "Victoria's Secret",
     "precio": 75000,
     "img": "/img/prod/combo-victoria-secret.png"
