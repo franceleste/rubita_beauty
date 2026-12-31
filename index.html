@@ -7,6 +7,7 @@
     <title>Rubita Beauty</title>
     <link rel="stylesheet" href="/bootstrap-5.3.8-dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="/general/general.css">
+    <link rel="stylesheet" href="/carrito/carrito.css">
     <link rel="stylesheet" href="/inicio.css">
     <link rel="shortcut icon" href="/img/logo.png" type="image/x-icon">
     <link rel="stylesheet" href="https://jsdelivr.net">
@@ -32,7 +33,7 @@
         <br>
         <!-- DESTACADOS -->
         <section class="banner-pedidos banner-tienda" id="pedido">
-            
+
             <br>
             <div class="carrusel-tienda">
                 <h2>Destacados</h2>
@@ -51,8 +52,8 @@
             </div>
             <div>
                 <h2>Dirección</h2>
-                <p>Villegas 2671, Local 3</p>
-                <p>General Roca, Río Negro</p>
+                <p>Allen 189, Local 36</p>
+                <p>Las Grutas, Río Negro</p>
             </div>
             <div>
                 <h2>Pedidos</h2>
@@ -65,8 +66,77 @@
         </div>
     </footer>
 
+    <!-- CARRITO -->
+    <div class="overlay" id="overlay"></div>
+
+    <aside class="sidebar-carrito" id="sidebar-carrito" aria-label="Carrito de compras">
+        <div class="carrito-header">
+            <h2>Mi Pedido</h2>
+            <button type="button" class="btn-cerrar" id="btn-cerrar-carrito"
+                aria-label="Cerrar carrito">&times;</button>
+        </div>
+
+        <!-- PASO 1: Productos -->
+        <div id="paso-productos" style="display: flex; flex-direction: column; flex: 1; overflow: hidden;">
+            <div class="carrito-body" id="carrito-body"></div>
+            <p id="mensaje-error"
+                style="display: none; color: var(--acento-hover); text-align: center; font-weight: 600; margin: 0 0 0.5rem;">
+                Agregá al menos un producto para continuar.
+            </p>
+            <div class="carrito-footer">
+                <div class="total-carrito">
+                    <span>Subtotal:</span>
+                    <span id="precio-subtotal">$0</span>
+                </div>
+                <button type="button" class="btn-comprar" id="btn-continuar-compra">Continuar compra</button>
+            </div>
+        </div>
+
+        <!-- PASO 2: Checkout -->
+        <div id="paso-checkout" style="display: none; flex-direction: column; flex: 1; overflow: hidden;">
+            <div class="carrito-body" style="display: flex; flex-direction: column;">
+                <div class="form-grupo">
+                    <label for="form-nombre">Nombre y Apellido</label>
+                    <input type="text" id="form-nombre" placeholder="Ej: Ana Pérez" required>
+                </div>
+                <div class="form-grupo">
+                    <label for="form-direccion">Dirección de entrega o retiro</label>
+                    <input type="text" id="form-direccion" placeholder="Ej: Calle 123 / Retiro" required>
+                </div>
+                <div class="form-grupo">
+                    <label for="selector-pago">Medio de pago</label>
+                    <select id="selector-pago">
+                        <option value="transferencia">Transferencia / Tarjeta</option>
+                        <option value="efectivo">Efectivo (5% OFF)</option>
+                    </select>
+                </div>
+                <div class="form-grupo">
+                    <label for="form-notas">Aclaraciones (opcional)</label>
+                    <input type="text" id="form-notas" placeholder="Tono, horario de entrega, etc.">
+                </div>
+            </div>
+
+            <div class="carrito-footer">
+                <div class="descuento-carrito" id="fila-descuento" style="display: none;">
+                    <span>Descuento (5%):</span>
+                    <span id="precio-descuento">-$0</span>
+                </div>
+                <div class="total-carrito">
+                    <span>Total:</span>
+                    <span id="precio-total">$0</span>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                    <button type="button" class="btn-comprar" id="btn-finalizar-compra">Enviar pedido por
+                        WhatsApp</button>
+                    <button type="button" class="btn-secundario" id="btn-volver-carrito">Volver al carrito</button>
+                </div>
+            </div>
+        </div>
+    </aside>
+
     <script src="/inicio.js"></script>
     <script src="/general/main.js"></script>
+    <script src="/carrito/carrito.js"></script>
     <script src="https://jsdelivr.net"></script>
 </body>
 

@@ -155,77 +155,93 @@ menuItems.forEach((seccion) => {
 menuNav.appendChild(ulMenu);
 contenedor.appendChild(menuNav);
 
-const iconos = document.createElement("div");
-iconos.className = "navbar-iconos d-flex align-items-center gap-3";
+const iconos = document.createElement('div')
+iconos.className = 'controles navbar-iconos d-flex align-items-center gap-3'
 
-// Buscador desplegable
-const formBuscar = document.createElement("form");
-formBuscar.className = "buscador-nav";
+// Buscador desplegable (se mantiene igual)
+const formBuscar = document.createElement('form')
+formBuscar.className = 'buscador-nav'
 
-const inputBuscar = document.createElement("input");
-inputBuscar.type = "search";
-inputBuscar.className = "input-buscador-nav";
-inputBuscar.placeholder = "Buscar producto...";
-inputBuscar.setAttribute("aria-label", "Buscar producto");
+const inputBuscar = document.createElement('input')
+inputBuscar.type = 'search'
+inputBuscar.className = 'input-buscador-nav'
+inputBuscar.placeholder = 'Buscar producto...'
+inputBuscar.setAttribute('aria-label', 'Buscar producto')
 
-const btnBuscar = document.createElement("button");
-btnBuscar.type = "button";
-btnBuscar.className = "btn-icono-nav";
-btnBuscar.setAttribute("aria-label", "Abrir buscador");
+const btnBuscar = document.createElement('button')
+btnBuscar.type = 'button'
+btnBuscar.className = 'btn-icono-nav'
+btnBuscar.setAttribute('aria-label', 'Abrir buscador')
 
-const imgBuscar = document.createElement("img");
-imgBuscar.src = "/img/search.svg";
-imgBuscar.alt = "Buscar";
-imgBuscar.width = 24;
-imgBuscar.height = 24;
-btnBuscar.appendChild(imgBuscar);
+const imgBuscar = document.createElement('img')
+imgBuscar.src = '/img/search.svg'
+imgBuscar.alt = 'Buscar'
+imgBuscar.width = 24
+imgBuscar.height = 24
+btnBuscar.appendChild(imgBuscar)
 
 const ejecutarBusqueda = () => {
-  const termino = inputBuscar.value.trim();
-  if (!termino) return;
-  window.location.href = `/productos/productos.html?buscar=${encodeURIComponent(termino)}`;
-};
+  const termino = inputBuscar.value.trim()
+  if (!termino) return
+  window.location.href = `/productos/productos.html?buscar=${encodeURIComponent(termino)}`
+}
 
-btnBuscar.addEventListener("click", () => {
-  const abierto = formBuscar.classList.contains("abierto");
+btnBuscar.addEventListener('click', () => {
+  const abierto = formBuscar.classList.contains('abierto')
   if (!abierto) {
-    formBuscar.classList.add("abierto");
-    inputBuscar.focus();
+    formBuscar.classList.add('abierto')
+    inputBuscar.focus()
   } else if (inputBuscar.value.trim()) {
-    ejecutarBusqueda();
+    ejecutarBusqueda()
   } else {
-    formBuscar.classList.remove("abierto");
+    formBuscar.classList.remove('abierto')
   }
-});
+})
 
-formBuscar.addEventListener("submit", (e) => {
-  e.preventDefault();
-  ejecutarBusqueda();
-});
+formBuscar.addEventListener('submit', (e) => {
+  e.preventDefault()
+  ejecutarBusqueda()
+})
 
-// Cierra el buscador
-document.addEventListener("click", (e) => {
-  if (!formBuscar.contains(e.target)) formBuscar.classList.remove("abierto");
-});
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") formBuscar.classList.remove("abierto");
-});
+document.addEventListener('click', (e) => {
+  if (!formBuscar.contains(e.target)) formBuscar.classList.remove('abierto')
+})
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') formBuscar.classList.remove('abierto')
+})
 
-formBuscar.append(inputBuscar, btnBuscar);
+formBuscar.append(inputBuscar, btnBuscar)
 
-// Carrito
-const btnCarrito = document.createElement("a");
-btnCarrito.href = "#";
-btnCarrito.className = "btn-icono-nav";
-const imgCarrito = document.createElement("img");
-imgCarrito.src = "/img/cart.svg";
-imgCarrito.alt = "Carrito";
-imgCarrito.width = 24;
-imgCarrito.height = 24;
-btnCarrito.appendChild(imgCarrito);
+// Carrito con contador
+const btnCarrito = document.createElement('button')
+btnCarrito.type = 'button'
+btnCarrito.className = 'btn-carrito'
+btnCarrito.id = 'btn-carrito'
+btnCarrito.setAttribute('aria-label', 'Abrir carrito')
 
-iconos.append(formBuscar, btnCarrito);
-contenedor.appendChild(iconos);
+const imgCarrito = document.createElement('img')
+imgCarrito.src = '/img/cart.svg'
+imgCarrito.alt = 'Carrito'
+imgCarrito.width = 22
+imgCarrito.height = 22
+
+const contadorCarrito = document.createElement('span')
+contadorCarrito.className = 'badge'
+contadorCarrito.id = 'contador-carrito'
+contadorCarrito.textContent = '0'
+
+btnCarrito.append(imgCarrito, contadorCarrito)
+
+// Botón menú Mobile
+const btnMenu = document.createElement('button')
+btnMenu.type = 'button'
+btnMenu.className = 'btn-menu'
+btnMenu.id = 'btn-menu'
+btnMenu.textContent = '☰'
+btnMenu.setAttribute('aria-label', 'Abrir menú')
+
+iconos.append(formBuscar, btnCarrito, btnMenu)
+contenedor.appendChild(iconos)
 
 nav.appendChild(contenedor);
 
@@ -240,3 +256,42 @@ contenidoAnuncio.textContent = textAnuncio.repeat(20);
 
 barraAnuncios.appendChild(contenidoAnuncio);
 nav.after(barraAnuncios);
+
+// ===== MOBILE: MENÚ HAMBURGUESA Y MEGA-MENÚ =====
+const cerrarMenuMobile = () => {
+  menuNav.classList.remove('abierto')
+  btnMenu.textContent = '☰'
+  btnMenu.setAttribute('aria-expanded', 'false')
+  document.querySelectorAll('.mega-dropdown.abierto').forEach((el) => {
+    el.classList.remove('abierto')
+  })
+}
+
+btnMenu.addEventListener('click', (e) => {
+  e.stopPropagation()
+  const abierto = menuNav.classList.toggle('abierto')
+  btnMenu.textContent = abierto ? '✕' : '☰'
+  btnMenu.setAttribute('aria-expanded', String(abierto))
+})
+
+// Despliega las categorías en vez de salir de la página
+const megaDropdown = ulMenu.querySelector('.mega-dropdown')
+const linkProductos = megaDropdown?.querySelector('.nav-link')
+
+if (linkProductos) {
+  linkProductos.addEventListener('click', (e) => {
+    if (window.innerWidth <= 991) {
+      e.preventDefault()
+      megaDropdown.classList.toggle('abierto')
+    }
+  })
+}
+
+// Cierra el menú
+document.addEventListener('click', (e) => {
+  if (!nav.contains(e.target)) cerrarMenuMobile()
+})
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') cerrarMenuMobile()
+})

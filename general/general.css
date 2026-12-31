@@ -153,6 +153,77 @@ main {
   pointer-events: auto;
 }
 
+/* Controles */
+.controles {
+  order: 3;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-right: 1.5rem;
+}
+
+/* Carrito */
+.btn-carrito {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--acento);
+  color: var(--fondo-tarjeta);
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 2rem;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-carrito:hover {
+  background: var(--acento-hover);
+}
+
+.btn-carrito:focus-visible {
+  outline: 3px solid var(--texto-oscuro);
+  outline-offset: 2px;
+}
+
+/* Carrito blanco */
+.btn-carrito img {
+  filter: brightness(0) invert(1);
+}
+
+/* Contador del carrito */
+.btn-carrito .badge {
+  background: var(--fondo-principal);
+  color: var(--texto-oscuro);
+  padding: 0.15rem 0.5rem;
+  border-radius: 1rem;
+  font-size: 0.9rem;
+}
+
+/* Botón menú Mobile */
+.btn-menu {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--texto-oscuro);
+  font-size: 2rem;
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
+}
+
+@media (max-width: 991px) {
+  .controles {
+    margin-right: 0;
+  }
+
+  .btn-menu {
+    display: block;
+  }
+}
+
 /* BARRA DE ANUNCIO */
 .barra-anuncio {
   background-color: var(--anuncio);
@@ -322,4 +393,94 @@ main {
 .footer-final p {
   margin: 0;
   font-size: 0.9rem;
+}
+
+/*MOBILE*/
+/* ===== RESPONSIVE NAVBAR Y MEGA-MENÚ ===== */
+@media (max-width: 991px) {
+  .navbar .container-fluid {
+    flex-wrap: wrap;
+    padding: 0.4rem 1rem;
+  }
+
+  /* Menú desplegable debajo de la barra */
+  .navbar-collapse {
+    order: 4;
+    flex-basis: 100%;
+    display: none;
+    padding: 1rem 0 0.5rem;
+    border-top: 1px solid var(--borde-suave);
+    margin-top: 0.5rem;
+  }
+
+  .navbar-collapse.abierto {
+    display: block;
+  }
+
+  .navbar-nav {
+    gap: 0.25rem;
+    text-align: center;
+  }
+
+  /* Mega-menú al tocar (sin hover en celular) */
+  .mega-dropdown:hover .mega-menu-content {
+    display: none;
+  }
+
+  .mega-dropdown.abierto .mega-menu-content {
+    display: block;
+  }
+
+  .mega-dropdown .mega-menu-content {
+    position: static;
+    width: 100%;
+    margin-left: 0;
+    border-radius: 0.5rem;
+    margin-top: 0.5rem;
+    padding: 1rem !important;
+  }
+
+  .mega-dropdown .mega-menu-content .row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem;
+  }
+
+  .mega-dropdown .mega-menu-content .col-md-3 {
+    width: 100%;
+    margin-bottom: 0 !important;
+  }
+}
+
+@media (max-width: 576px) {
+  .logo-principal {
+    width: 42px;
+    height: 42px;
+  }
+
+  .nombre-logo {
+    font-size: 1.15rem;
+    gap: 8px;
+  }
+
+  .controles {
+    gap: 0.65rem;
+  }
+
+  .btn-carrito {
+    padding: 0.4rem 0.75rem;
+    font-size: 0.9rem;
+  }
+
+  /* En celular, el buscador flota debajo del navbar para no empujar el logo */
+  .buscador-nav.abierto .input-buscador-nav {
+    position: absolute;
+    top: calc(100% + 0.35rem);
+    left: 1rem;
+    right: 1rem;
+    width: auto;
+    z-index: 1050;
+    padding: 0.55rem 1rem;
+    box-shadow: 0 6px 16px rgba(58, 38, 40, 0.2);
+  }
 }

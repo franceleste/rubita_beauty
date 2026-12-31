@@ -1,0 +1,248 @@
+/* FONDO */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(58, 38, 40, 0.45);
+  z-index: 1200;
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.3s;
+}
+
+.overlay.activo {
+  opacity: 1;
+  visibility: visible;
+}
+
+.sidebar-carrito {
+  position: fixed;
+  top: 0;
+  right: -650px;
+  width: 100%;
+  max-width: 550px;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--fondo-principal);
+  box-shadow: -5px 0 20px rgba(58, 38, 40, 0.2);
+  z-index: 1210;
+  transition: right 0.3s ease;
+}
+
+.sidebar-carrito.abierto {
+  right: 0;
+}
+
+/* ENCABEZADO */
+.carrito-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  background: var(--fondo-seccion);
+  color: var(--texto-oscuro);
+  border-bottom: 1px solid var(--borde-suave);
+}
+
+.carrito-header h2 {
+  margin: 0.25rem 0;
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.btn-cerrar {
+  background: none;
+  border: none;
+  color: var(--texto-oscuro);
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.2s, transform 0.15s;
+}
+
+.btn-cerrar:hover {
+  color: var(--acento-hover);
+  transform: scale(1.1);
+}
+
+/* GRILLA DE PRODUCTOS */
+.carrito-body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-content: start;
+  gap: 1rem;
+  padding: 1.5rem;
+  overflow-y: auto;
+}
+
+.carrito-vacio {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: var(--texto-oscuro);
+  opacity: 0.65;
+  margin-top: 2.5rem;
+  font-weight: 500;
+}
+
+.item-carrito {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  border: 1px solid var(--borde-suave);
+  border-radius: 0.6rem;
+  padding: 0.8rem;
+  background: var(--fondo-tarjeta);
+  box-shadow: 0 2px 6px rgba(58, 38, 40, 0.05);
+}
+
+.item-carrito img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 0.4rem;
+}
+
+.item-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.item-info h4 {
+  margin: 0 0 0.2rem;
+  color: var(--texto-oscuro);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.item-info p {
+  margin: 0;
+  color: var(--acento);
+  font-weight: 700;
+}
+
+.controles-cantidad {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.controles-cantidad button {
+  width: 26px;
+  height: 26px;
+  background: var(--acento);
+  color: var(--fondo-tarjeta);
+  border: none;
+  border-radius: 50%;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.controles-cantidad button:hover {
+  background: var(--acento-hover);
+}
+
+/* FORMULARIO */
+.form-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  width: 100%;
+}
+
+.form-grupo label {
+  font-weight: 700;
+  color: var(--texto-oscuro);
+  font-size: 0.9rem;
+}
+
+.form-grupo input,
+.form-grupo select {
+  padding: 0.8rem;
+  border: 2px solid var(--borde-suave);
+  border-radius: 0.5rem;
+  font-family: inherit;
+  font-size: 1rem;
+  outline: none;
+  background: var(--fondo-tarjeta);
+  color: var(--texto-oscuro);
+  transition: border-color 0.2s;
+}
+
+.form-grupo input:focus,
+.form-grupo select:focus {
+  border-color: var(--acento);
+}
+
+/* FOOTER Y BOTONES */
+.carrito-footer {
+  padding: 1.5rem;
+  background: var(--fondo-tarjeta);
+  border-top: 1px solid var(--borde-suave);
+}
+
+.descuento-carrito,
+.total-carrito {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+}
+
+.descuento-carrito {
+  font-size: 1.05rem;
+  color: var(--acento-hover);
+  margin-bottom: 0.5rem;
+}
+
+.total-carrito {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: var(--texto-oscuro);
+}
+
+.btn-comprar {
+  width: 100%;
+  background: var(--acento);
+  color: var(--fondo-tarjeta);
+  font-size: 1.05rem;
+  border: none;
+  padding: 0.9rem 1rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  font-weight: 700;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.btn-comprar:hover {
+  background: var(--acento-hover);
+  transform: scale(1.01);
+}
+
+.btn-secundario {
+  width: 100%;
+  background: var(--fondo-principal);
+  color: var(--texto-oscuro);
+  font-size: 1rem;
+  border: 1px solid var(--borde-suave);
+  padding: 0.8rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+.btn-secundario:hover {
+  background: var(--fondo-seccion);
+}
+
+/* MOBILE */
+@media (max-width: 500px) {
+  .carrito-body {
+    grid-template-columns: 1fr;
+    padding: 1rem;
+  }
+}
