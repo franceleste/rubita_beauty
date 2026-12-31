@@ -1,4 +1,4 @@
-const raizSitio = new URL("./", document.currentScript.src);
+const raizInicio = new URL("./", document.currentScript.src);
 
 document.addEventListener("DOMContentLoaded", () => {
   cargarCatalogoInicio();
@@ -14,7 +14,7 @@ async function cargarCatalogoInicio() {
       .filter((p) => p.categoria === "Combos")
       .map((p) => ({
         ...p,
-        img: p.img ? new URL(p.img.replace(/^\/+/, ""), raizSitio).href : "",
+        img: p.img ? new URL(p.img.replace(/^\/+/, ""), raizInicio).href : "",
       }));
 
     // Filtrar Destacados por ID
@@ -23,7 +23,7 @@ async function cargarCatalogoInicio() {
       .filter((p) => idsDestacados.includes(p.id))
       .map((p) => ({
         ...p,
-        img: p.img ? new URL(p.img.replace(/^\/+/, ""), raizSitio).href : "",
+        img: p.img ? new URL(p.img.replace(/^\/+/, ""), raizInicio).href : "",
       }));
 
     dibujarCarrusel("contenedor-combos", combos, crearTarjetaCombo);

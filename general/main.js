@@ -1,5 +1,5 @@
-const raizSitio = new URL("../", document.currentScript.src);
-const rutaSitio = (ruta) => new URL(ruta, raizSitio).href;
+const raizMain = new URL("../", document.currentScript.src);
+const rutaSitio = (ruta) => new URL(ruta, raizMain).href;
 
 const nav = document.querySelector(".navbar");
 
@@ -79,13 +79,13 @@ const menuItems = [
 ]
 
 const rutaActual =
-  window.location.pathname === raizSitio.pathname
-    ? new URL("index.html", raizSitio).pathname
+  window.location.pathname === raizMain.pathname
+    ? new URL("index.html", raizMain).pathname
     : window.location.pathname;
 
 menuItems.forEach((seccion) => {
   const liMenu = document.createElement("li");
-  const esActiva = rutaActual.endsWith(new URL(seccion.url, raizSitio).pathname);
+  const esActiva = rutaActual.endsWith(new URL(seccion.url, raizMain).pathname);
 
   if (seccion.esMegaMenu) {
     liMenu.className = "nav-item mega-dropdown";

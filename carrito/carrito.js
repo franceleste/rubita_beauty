@@ -3,8 +3,8 @@ class Carrito {
     this.storageKey = "carritoRubita";
     this.telefono = "5492994384983";
     this.descuentoEfectivo = 0.05;
-    this.raizSitio = new URL("../", document.currentScript.src);
-    this.logoFallback = new URL("img/logo.png", this.raizSitio).href;
+    this.raizCarrito = new URL("../", document.currentScript.src);
+    this.logoFallback = new URL("img/logo.png", this.raizCarrito).href;
     this.items = this.cargar();
   }
 
@@ -98,7 +98,7 @@ class Carrito {
 
     const img = document.createElement("img");
     img.src = producto.img
-      ? new URL(producto.img.replace(/^\/+/, ""), this.raizSitio).href
+      ? new URL(producto.img.replace(/^\/+/, ""), this.raizCarrito).href
       : this.logoFallback;
     img.alt = producto.nombre;
     img.onerror = () => {

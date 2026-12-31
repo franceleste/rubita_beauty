@@ -1,4 +1,4 @@
-const raizSitio = new URL("../", document.currentScript.src);
+const raizProductos = new URL("../", document.currentScript.src);
 
 // ===== productos.js =====
 
@@ -55,7 +55,7 @@ async function cargarCatalogoCompleto() {
 function crearImagen(producto) {
   const img = document.createElement("img");
   img.src = producto.img
-    ? new URL(producto.img.replace(/^\/+/, ""), raizSitio).href
+    ? new URL(producto.img.replace(/^\/+/, ""), raizProductos).href
     : producto.img;
   img.alt = producto.nombre;
   return img;
