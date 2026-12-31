@@ -1,3 +1,6 @@
+const raizSitio = new URL("../", document.currentScript.src);
+const rutaSitio = (ruta) => new URL(ruta, raizSitio).href;
+
 const nav = document.querySelector(".navbar");
 
 const contenedor = document.createElement("div");
@@ -5,11 +8,11 @@ contenedor.className = "container-fluid d-flex align-items-center";
 
 const linkLogo = document.createElement("a");
 linkLogo.className = "navbar-brand";
-linkLogo.href = "/index.html";
+linkLogo.href = rutaSitio("index.html");
 
 const logo = document.createElement("img");
 logo.className = "logo-principal d-flex align-text-top";
-logo.src = "/img/logo.png";
+logo.src = rutaSitio("img/logo.png");
 logo.alt = "Logo";
 logo.width = 60;
 logo.height = 60;
@@ -31,62 +34,64 @@ const ulMenu = document.createElement("ul");
 ulMenu.className = "navbar-nav";
 
 const menuItems = [
-  { nombre: 'Inicio', url: '/index.html' },
+  { nombre: 'Inicio', url: 'index.html' },
   {
     nombre: 'Productos',
-    url: '/productos/productos.html',
+    url: 'productos/productos.html',
     esMegaMenu: true,
     columnas: [
       {
         items: [
-          { nombre: 'LABIOS', url: '/productos/productos.html?categoria=Labios' },
-          { nombre: 'ROSTRO', url: '/productos/productos.html?categoria=Rostro' },
-          { nombre: 'OJOS', url: '/productos/productos.html?categoria=Ojos' },
-          { nombre: 'SKINCARE', url: '/productos/productos.html?categoria=Skincare' }
+          { nombre: 'LABIOS', url: 'productos/productos.html?categoria=Labios' },
+          { nombre: 'ROSTRO', url: 'productos/productos.html?categoria=Rostro' },
+          { nombre: 'OJOS', url: 'productos/productos.html?categoria=Ojos' },
+          { nombre: 'SKINCARE', url: 'productos/productos.html?categoria=Skincare' }
         ]
       },
       {
         items: [
-          { nombre: 'CEJAS', url: '/productos/productos.html?categoria=Cejas' },
-          { nombre: 'ACCESORIOS', url: '/productos/productos.html?categoria=Accesorios' },
-          { nombre: 'TODOS', url: '/productos/productos.html' },
-          { nombre: 'BROCHAS', url: '/productos/productos.html?categoria=Brochas' }
+          { nombre: 'CEJAS', url: 'productos/productos.html?categoria=Cejas' },
+          { nombre: 'ACCESORIOS', url: 'productos/productos.html?categoria=Accesorios' },
+          { nombre: 'TODOS', url: 'productos/productos.html' },
+          { nombre: 'BROCHAS', url: 'productos/productos.html?categoria=Brochas' }
         ]
       },
       {
         items: [
-          { nombre: 'NAILS', url: '/productos/productos.html?categoria=Nails' },
-          { nombre: 'CREMAS', url: '/productos/productos.html?categoria=Cremas' },
-          { nombre: "VICTORIA'S SECRET", url: "/productos/productos.html?categoria=Victoria's%20Secret" },
-          { nombre: 'ESPONJAS', url: '/productos/productos.html?categoria=Esponjas' }
+          { nombre: 'NAILS', url: 'productos/productos.html?categoria=Nails' },
+          { nombre: 'CREMAS', url: 'productos/productos.html?categoria=Cremas' },
+          { nombre: "VICTORIA'S SECRET", url: "productos/productos.html?categoria=Victoria's%20Secret" },
+          { nombre: 'ESPONJAS', url: 'productos/productos.html?categoria=Esponjas' }
         ]
       },
       {
         items: [
-          { nombre: 'PESTAÑAS', url: '/productos/productos.html?categoria=Pesta%C3%B1as' },
-          { nombre: 'BUBBALUU', url: '/productos/productos.html?categoria=Bubbaluu' },
-          { nombre: 'PROMOS', url: '/productos/productos.html?categoria=Promos' }
+          { nombre: 'PESTAÑAS', url: 'productos/productos.html?categoria=Pesta%C3%B1as' },
+          { nombre: 'BUBBALUU', url: 'productos/productos.html?categoria=Bubbaluu' },
+          { nombre: 'PROMOS', url: 'productos/productos.html?categoria=Promos' }
         ]
       }
     ]
   },
-  { nombre: 'Quiénes Somos', url: '/quienes-somos/quienes_somos.html' },
-  { nombre: 'Como Comprar', url: '/como-comprar/como_comprar.html' },
-  { nombre: 'Envíos y Devoluciones', url: '/envios-devoluciones/envios_devoluciones.html' }
+  { nombre: 'Quiénes Somos', url: 'quienes-somos/quienes_somos.html' },
+  { nombre: 'Como Comprar', url: 'como-comprar/como_comprar.html' },
+  { nombre: 'Envíos y Devoluciones', url: 'envios-devoluciones/envios_devoluciones.html' }
 ]
 
 const rutaActual =
-  window.location.pathname === "/" ? "/index.html" : window.location.pathname;
+  window.location.pathname === raizSitio.pathname
+    ? new URL("index.html", raizSitio).pathname
+    : window.location.pathname;
 
 menuItems.forEach((seccion) => {
   const liMenu = document.createElement("li");
-  const esActiva = rutaActual.endsWith(seccion.url);
+  const esActiva = rutaActual.endsWith(new URL(seccion.url, raizSitio).pathname);
 
   if (seccion.esMegaMenu) {
     liMenu.className = "nav-item mega-dropdown";
     const linkMenu = document.createElement("a");
     linkMenu.className = "nav-link dropdown-toggle";
-    linkMenu.href = seccion.url;
+    linkMenu.href = rutaSitio(seccion.url);
     linkMenu.textContent = seccion.nombre;
 
     if (esActiva) {
@@ -118,7 +123,7 @@ menuItems.forEach((seccion) => {
         liItem.className = "mb-1";
 
         const linkItem = document.createElement("a");
-        linkItem.href = item.url;
+        linkItem.href = rutaSitio(item.url);
         linkItem.textContent = item.nombre;
         linkItem.className = "dropdown-item mega-menu-link text-white-50";
 
@@ -138,7 +143,7 @@ menuItems.forEach((seccion) => {
 
     const linkMenu = document.createElement("a");
     linkMenu.className = "nav-link";
-    linkMenu.href = seccion.url;
+    linkMenu.href = rutaSitio(seccion.url);
     linkMenu.textContent = seccion.nombre;
 
     if (esActiva) {
@@ -174,7 +179,7 @@ btnBuscar.className = 'btn-icono-nav'
 btnBuscar.setAttribute('aria-label', 'Abrir buscador')
 
 const imgBuscar = document.createElement('img')
-imgBuscar.src = '/img/search.svg'
+imgBuscar.src = rutaSitio('img/search.svg')
 imgBuscar.alt = 'Buscar'
 imgBuscar.width = 24
 imgBuscar.height = 24
@@ -183,7 +188,7 @@ btnBuscar.appendChild(imgBuscar)
 const ejecutarBusqueda = () => {
   const termino = inputBuscar.value.trim()
   if (!termino) return
-  window.location.href = `/productos/productos.html?buscar=${encodeURIComponent(termino)}`
+  window.location.href = rutaSitio(`productos/productos.html?buscar=${encodeURIComponent(termino)}`)
 }
 
 btnBuscar.addEventListener('click', () => {
@@ -220,7 +225,7 @@ btnCarrito.id = 'btn-carrito'
 btnCarrito.setAttribute('aria-label', 'Abrir carrito')
 
 const imgCarrito = document.createElement('img')
-imgCarrito.src = '/img/cart.svg'
+imgCarrito.src = rutaSitio('img/cart.svg')
 imgCarrito.alt = 'Carrito'
 imgCarrito.width = 22
 imgCarrito.height = 22

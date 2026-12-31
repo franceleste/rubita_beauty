@@ -19,7 +19,7 @@ h2 {
   z-index: -2;
   background:
     linear-gradient(rgba(51, 51, 51, 0.65), rgba(0, 0, 0, 1)),
-    url("/img/fondo-inicio.png") left center / cover no-repeat;
+    url("./img/fondo-inicio.png") left center / cover no-repeat;
 }
 
 .main::after {
@@ -163,4 +163,68 @@ h2 {
 
 .grilla-tienda:hover {
   animation-play-state: paused;
+}
+
+/*MOBILE*/
+@media (max-width: 768px) {
+  main {
+    width: 100%;
+    padding: 0 0.75rem;
+  }
+
+  .contenedor-productos {
+    padding: 1.5rem 1rem;
+  }
+
+  #titulo-seccion,
+  .banner-tienda h2 {
+    font-size: 2.2rem;
+    text-align: center;
+    margin-bottom: 1rem;
+  }
+
+  .combos {
+    margin: 1rem 0;
+  }
+
+  /* Frena la animación continua de escritorio */
+  .carrusel-tienda .grilla-tienda {
+    animation: none !important;
+    transform: none !important;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    gap: 0;
+  }
+
+  /* Oculta todas las tarjetas menos la activa */
+  .carrusel-tienda .grilla-tienda > * {
+    display: none !important;
+    flex: 0 1 100%;
+    width: 100%;
+    max-width: 300px;
+    margin: 0 auto;
+    animation: aparecer 0.4s ease;
+  }
+
+  .carrusel-tienda .grilla-tienda > *.activa {
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .carrusel-tienda .grilla-tienda > * img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+  }
+
+  .carrusel-tienda .grilla-tienda .btn-agregar,
+  .carrusel-tienda .grilla-tienda button {
+    width: calc(100% - 1.5rem);
+    margin: 0.75rem auto 0;
+    padding: 0.75rem 1rem;
+    font-size: 0.95rem;
+  }
 }

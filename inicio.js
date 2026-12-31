@@ -1,10 +1,12 @@
+const raizSitio = new URL("./", document.currentScript.src);
+
 document.addEventListener("DOMContentLoaded", () => {
   cargarCatalogoInicio();
 });
 
 async function cargarCatalogoInicio() {
   try {
-    const respuesta = await fetch("/productos/productos.json");
+    const respuesta = await fetch("./productos/productos.json");
     const productosTotales = await respuesta.json();
 
     // Filtrar Combos
@@ -12,7 +14,7 @@ async function cargarCatalogoInicio() {
       .filter((p) => p.categoria === "Combos")
       .map((p) => ({
         ...p,
-        img: p.img ? p.img.replace("../../", "./") : "",
+        img: p.img ? new URL(p.img.replace(/^\/+/, ""), raizSitio).href : "",
       }));
 
     // Filtrar Destacados por ID
@@ -21,11 +23,14 @@ async function cargarCatalogoInicio() {
       .filter((p) => idsDestacados.includes(p.id))
       .map((p) => ({
         ...p,
-        img: p.img ? p.img.replace("../../", "./") : "",
+        img: p.img ? new URL(p.img.replace(/^\/+/, ""), raizSitio).href : "",
       }));
 
     dibujarCarrusel("contenedor-combos", combos, crearTarjetaCombo);
     dibujarCarrusel("contenedor-destacados", destacados, crearTarjetaDestacado);
+
+    iniciarRotacionMobile("#contenedor-combos", combos.length, 3500);
+    iniciarRotacionMobile("#contenedor-destacados", destacados.length, 4000);
   } catch (error) {
     console.error("Error cargando productos:", error);
   }
@@ -109,4 +114,25 @@ function dibujarCarrusel(idContenedor, items, crearTarjetaFn) {
     const prod = items[index % items.length];
     boton.addEventListener("click", () => window.agregarAlCarrito(prod));
   });
+}
+
+// MOBILE
+function iniciarRotacionMobile(selectorContenedor, cantidadOriginal, intervaloMs = 3500) {
+  const contenedor = document.querySelector(selectorContenedor);
+  if (!contenedor) return;
+
+  const items = Array.from(contenedor.children).slice(0, cantidadOriginal);
+  if (items.length === 0) return;
+
+  let indice = 0;
+  items[0].classList.add("activa");
+
+  if (items.length === 1) return;
+
+  setInterval(() => {
+    if (window.innerWidth > 768) return;
+    items[indice].classList.remove("activa");
+    indice = (indice + 1) % items.length;
+    items[indice].classList.add("activa");
+  }, intervaloMs);
 }

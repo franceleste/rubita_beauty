@@ -1,3 +1,5 @@
+const raizSitio = new URL("../", document.currentScript.src);
+
 // ===== productos.js =====
 
 let productos = [];
@@ -22,7 +24,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 async function cargarCatalogoCompleto() {
   try {
-    const respuesta = await fetch("/productos/productos.json");
+    const respuesta = await fetch("../productos/productos.json");
     productos = await respuesta.json();
 
     crearOpciones("filtro-categorias", "categoria", "categorias");
@@ -52,7 +54,9 @@ async function cargarCatalogoCompleto() {
 
 function crearImagen(producto) {
   const img = document.createElement("img");
-  img.src = producto.img;
+  img.src = producto.img
+    ? new URL(producto.img.replace(/^\/+/, ""), raizSitio).href
+    : producto.img;
   img.alt = producto.nombre;
   return img;
 }

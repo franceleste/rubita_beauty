@@ -15,7 +15,7 @@
     "tipo": "Máscara de pestañas",
     "marca": "Miss Lara",
     "precio": 6000,
-    "img": "/img/prod/mascara-pestanas-miss-lara.png"
+    "img": "img/prod/mascara-pestanas-miss-lara.png"
   },
   {
     "id": 3,
@@ -33,7 +33,7 @@
     "tipo": "Máscara de pestañas",
     "marca": "Miss Betty",
     "precio": 6000,
-    "img": "/img/prod/mascara-pestanas-miss-betty.png"
+    "img": "img/prod/mascara-pestanas-miss-betty.png"
   },
   {
     "id": 5,
@@ -42,7 +42,7 @@
     "tipo": "Máscara de pestañas",
     "marca": "Tejar",
     "precio": 7200,
-    "img": "/img/prod/mascara-transparente-tejar.png"
+    "img": "img/prod/mascara-transparente-tejar.png"
   },
   {
     "id": 6,
@@ -105,7 +105,7 @@
     "tipo": "Contornos",
     "marca": "",
     "precio": 10000,
-    "img": "/img/prod/contorno-iluminador-stickdoble-pink21.png"
+    "img": "img/prod/contorno-iluminador-stickdoble-pink21.png"
   },
   {
     "id": 13,
@@ -150,7 +150,7 @@
     "tipo": "Correctores",
     "marca": "Meike Glamour",
     "precio": 8000,
-    "img": "/img/prod/corrector-ojeras-meike-glamour.png"
+    "img": "img/prod/corrector-ojeras-meike-glamour.png"
   },
   {
     "id": 18,
@@ -159,7 +159,7 @@
     "tipo": "Bases",
     "marca": "City Girl",
     "precio": 16000,
-    "img": "/img/prod/base-cushion-city-girl.png"
+    "img": "img/prod/base-cushion-city-girl.png"
   },
   {
     "id": 19,
@@ -168,7 +168,7 @@
     "tipo": "Bases",
     "marca": "MLSmile",
     "precio": 9200,
-    "img": "/img/prod/base-en-barra-mlsmile.png"
+    "img": "img/prod/base-en-barra-mlsmile.png"
   },
   {
     "id": 20,
@@ -204,7 +204,7 @@
     "tipo": "Primers",
     "marca": "4 Angeles",
     "precio": 8000,
-    "img": "/img/prod/primer-4-angeles.png"
+    "img": "img/prod/primer-4-angeles.png"
   },
   {
     "id": 24,
@@ -231,7 +231,7 @@
     "tipo": "Delineadores de labios",
     "marca": "Miss Demi",
     "precio": 3200,
-    "img": "/img/prod/delineador-retractil-miss-demi.png"
+    "img": "img/prod/delineador-retractil-miss-demi.png"
   },
   {
     "id": 27,
@@ -240,7 +240,7 @@
     "tipo": "Delineadores de labios",
     "marca": "Karite",
     "precio": 3800,
-    "img": "/img/prod/delineador-lapiz-karite.png"
+    "img": "img/prod/delineador-lapiz-karite.png"
   },
   {
     "id": 28,
@@ -258,7 +258,7 @@
     "tipo": "Gloss",
     "marca": "Tei",
     "precio": 7000,
-    "img": "/img/prod/lifter-gloss-tei.png"
+    "img": "img/prod/lifter-gloss-tei.png"
   },
   {
     "id": 30,
@@ -294,7 +294,7 @@
     "tipo": "Gloss",
     "marca": "MLSmile",
     "precio": 8000,
-    "img": "/img/prod/gloss-mlsmile.png"
+    "img": "img/prod/gloss-mlsmile.png"
   },
   {
     "id": 34,
@@ -303,7 +303,7 @@
     "tipo": "Tintas",
     "marca": "Mely",
     "precio": 8000,
-    "img": "/img/prod/tinta-mely.png"
+    "img": "img/prod/tinta-mely.png"
   },
   {
     "id": 35,
@@ -330,7 +330,7 @@
     "tipo": "Delineadores de ojos",
     "marca": "Tei",
     "precio": 7000,
-    "img": "/img/prod/delineador-pincel-tei.png"
+    "img": "img/prod/delineador-pincel-tei.png"
   },
   {
     "id": 38,
@@ -339,7 +339,7 @@
     "tipo": "Sombras de ojos",
     "marca": "Pink 21",
     "precio": 5000,
-    "img": "/img/prod/sombras-individuales-pink21.png"
+    "img": "img/prod/sombras-individuales-pink21.png"
   },
   {
     "id": 39,
@@ -348,7 +348,7 @@
     "tipo": "Combos",
     "marca": "Ruby Rose",
     "precio": 18800,
-    "img": "/img/prod/paleta-rubyrose.png"
+    "img": "img/prod/paleta-rubyrose.png"
   },
   {
     "id": 40,
@@ -375,6 +375,6 @@
     "tipo": "Combos",
     "marca": "Victoria's Secret",
     "precio": 75000,
-    "img": "/img/prod/combo-victoria-secret.png"
+    "img": "img/prod/combo-victoria-secret.png"
   }
 ]
